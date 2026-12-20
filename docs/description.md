@@ -4,7 +4,6 @@ A NeoForge mod that shows your Minecraft game on **[TouchDeck](https://github.co
 a free macro remote for your PC that turns a phone or tablet into a control panel. FPS, RAM, CPU, TPS,
 ping, durability and more appear live on the buttons, and buttons send chat messages or commands.
 
-> [!IMPORTANT]
 > **Server owners:** install the same JAR on your server to **switch off features** for players who use this
 > mod – chat, commands, ping, TPS, player count or gear. → [For server owners](https://github.com/Marcel1853/TouchDeck_Bridge_Minecraft#for-server-owners)
 
@@ -16,21 +15,13 @@ ping, durability and more appear live on the buttons, and buttons send chat mess
 
 *The pictures show the ready-made pages with example values.*
 
-## What you need
+## Setup
 
-| | Where |
-| --- | --- |
-| **This mod** | [Releases](https://github.com/Marcel1853/TouchDeck_Bridge_Minecraft/releases/latest) – `touchdeck_mc-….jar` |
-| **Minecraft 26.3** with **NeoForge 26.3.0.113** or newer | [neoforged.net](https://neoforged.net) |
-| **TouchDeck** for the PC, with an Android app | [TouchDeck releases](https://github.com/Marcel1853/touchdeck/releases) |
-| **The TouchDeck plugin "Minecraft"** with ready-made pages | in TouchDeck: *Plugins › Marketplace*, source: [touchdeck-plugins › plugins/minecraft](https://github.com/Marcel1853/touchdeck-plugins/tree/main/plugins/minecraft) |
+Besides this mod you need **[TouchDeck](https://github.com/Marcel1853/touchdeck/releases)** for the PC, with its Android app.
 
-## Installation
-
-1. Put the JAR into the `mods` folder of your Minecraft profile.
-2. In TouchDeck, switch on advanced mode (*Plugins › Advanced*) and install **Minecraft** from the marketplace.
-3. On the plugin card, import the ready-made pages **Minecraft (English)** or **Minecraft (Deutsch)**.
-4. Start Minecraft. The status button turns green. With everything on one PC there is nothing to configure.
+1. In TouchDeck, switch on advanced mode (*Plugins › Advanced*) and install **Minecraft** from the marketplace.
+2. On the plugin card, import the ready-made pages **Minecraft (English)** or **Minecraft (Deutsch)**.
+3. Start Minecraft. The status button turns green. With everything on one PC there is nothing to configure.
 
 ## For server owners
 
@@ -40,7 +31,7 @@ optional on both sides:
 - **Players without this mod can still join** a server that has it. They do not notice anything.
 - **Players with this mod can join servers without it.** Then only their own settings apply.
 
-1. Put the JAR into the `mods` folder of your NeoForge server and start the server once.
+1. Add the mod to your NeoForge server and start the server once.
 2. Open `config/touchdeck_mc-common.toml` and set what you do not want to `false`:
 
 | Setting | Default | `false` switches off |
@@ -73,16 +64,7 @@ Minecraft + mod (TCP server 127.0.0.1:34210) ◀── text/JSON lines ──▶
 - **TPS** is exact in single player. On servers it is estimated from the time packets the server sends
   anyway, and shown with "≈".
 - **Server address, ping and player count** are what your own client already knows. The mod requests nothing extra.
-
-### Protocol
-
-For your own programs: connect, send `TDMC 2` (or `TDMC 2 <password>`) as the first line, then
-`<id> chat <text>` or `<id> cmd <text>`. The mod answers with JSON lines:
-
-- `{"type":"state", …}` – the state of the game
-- `{"type":"ack","id":1,"code":"ok"}` – the answer to a message. Other codes: `cooldown`, `length`,
-  `slash`, `bad`, `off`, `server`, `blocked`
-- `{"type":"denied"}` – wrong password
+- Your own programs can use the same connection: see the [protocol](https://github.com/Marcel1853/TouchDeck_Bridge_Minecraft#protocol) on GitHub.
 
 ## Fair play
 
@@ -109,16 +91,6 @@ In the game under *Mods › TouchDeck Bridge › Config*, or in `config/touchdec
 **TouchDeck on another PC:** enter the LAN address of the gaming PC and a password in the mod, and the same
 in the plugin. The connection is **not encrypted**: use it only in your home network, never through port
 forwarding.
-
-## Build it yourself
-
-Needs JDK 25 and internet:
-
-```
-./gradlew build        # Windows: gradlew.bat build
-```
-
-The JAR is in `build/libs/`. GitHub Actions builds every push, and a tag `v…` creates a release.
 
 ## How it is made
 
