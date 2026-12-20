@@ -17,6 +17,8 @@ jobs:
           java-version: '25'
           distribution: temurin
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
       - run: ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
