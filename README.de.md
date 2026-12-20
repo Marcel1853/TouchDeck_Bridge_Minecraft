@@ -6,6 +6,10 @@ Eine NeoForge-Mod, die dein Minecraft auf **[TouchDeck](https://github.com/Marce
 einer kostenlosen Makro-Fernbedienung für den PC, die Handy oder Tablet zum Bedienfeld macht. FPS, RAM, CPU,
 TPS, Ping, Haltbarkeit und mehr stehen live auf den Buttons, und Buttons senden Chat-Nachrichten oder Befehle.
 
+> [!IMPORTANT]
+> **Server-Betreiber:** Installiere dieselbe JAR auf deinem Server, um für Spieler mit dieser Mod **Funktionen
+> abzuschalten** – Chat, Befehle, Ping, TPS, Spielerzahl oder Ausrüstung. → [Für Server-Betreiber](#für-server-betreiber)
+
 ![TouchDeck-Seite „Minecraft“ mit Graphen für FPS, CPU und RAM](docs/screenshots/main.png)
 
 | Leistung | Ausrüstung |
@@ -29,6 +33,30 @@ TPS, Ping, Haltbarkeit und mehr stehen live auf den Buttons, und Buttons senden 
 2. In TouchDeck den erweiterten Modus einschalten (*Plugins › Erweitert*) und **Minecraft** aus dem Marktplatz installieren.
 3. Auf der Plugin-Karte die fertigen Seiten **Minecraft (Deutsch)** oder **Minecraft (English)** importieren.
 4. Minecraft starten. Der Status-Button wird grün. Läuft alles auf einem PC, musst du nichts einstellen.
+
+## Für Server-Betreiber
+
+**Dieselbe JAR läuft auch auf dem Server, und du bestimmst damit, was Spieler mit dieser Mod benutzen dürfen.**
+Pflicht ist sie dort nicht: Ohne sie gelten einfach die eigenen Einstellungen der Spieler.
+
+1. Die JAR in den `mods`-Ordner deines NeoForge-Servers legen und den Server einmal starten.
+2. `config/touchdeck_mc-common.toml` öffnen und auf `false` setzen, was du nicht möchtest:
+
+| Einstellung | Standard | `false` schaltet ab |
+| --- | --- | --- |
+| `allowChat` | `true` | Chat-Nachrichten per Button |
+| `allowCommands` | `true` | Befehle per Button |
+| `showPing` | `true` | die Ping-Anzeige |
+| `showTps` | `true` | die TPS-Anzeige |
+| `showPlayers` | `true` | die Spielerzahl |
+| `showGear` | `true` | Haltbarkeit und freie Plätze |
+| `minCooldown` | `1.5` | – (Sekunden zwischen zwei Nachrichten, 1,5 bis 60) |
+
+Spieler bekommen diese Regeln beim Betreten, und ein abgeschalteter Button antwortet „Vom Server ausgeschaltet“.
+Eine TouchDeck-Verbindung öffnet die Mod auf dem Server nicht.
+
+**Bitte beachten:** Das wirkt bei Spielern mit unveränderter Mod. Es ist kein Anti-Cheat, und Server ohne
+NeoForge können nichts abschalten.
 
 ## So funktioniert es
 
@@ -80,13 +108,6 @@ Im Spiel unter *Mods › TouchDeck Bridge › Konfiguration* oder in `config/tou
 **TouchDeck auf einem anderen PC:** in der Mod die LAN-Adresse des Spiele-PCs und ein Passwort eintragen, im
 Plugin dasselbe. Die Verbindung ist **nicht verschlüsselt**: nur im Heimnetz benutzen, nie über eine
 Portfreigabe.
-
-## Auf einem Server (optional)
-
-Spieler brauchen die Mod nicht auf dem Server. Server-Betreiber können dieselbe JAR installieren, um
-Funktionen für Spieler mit dieser Mod abzuschalten. Eine TouchDeck-Verbindung öffnet sie dort nicht.
-`config/touchdeck_mc-common.toml` schaltet Chat, Befehle, Ping, TPS, Spielerzahl oder Ausrüstung ab und setzt
-die Mindest-Abklingzeit. Das wirkt bei Spielern mit unveränderter Mod und ist kein Anti-Cheat.
 
 ## Selbst bauen
 

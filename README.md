@@ -6,6 +6,10 @@ A NeoForge mod that shows your Minecraft game on **[TouchDeck](https://github.co
 a free macro remote for your PC that turns a phone or tablet into a control panel. FPS, RAM, CPU, TPS,
 ping, durability and more appear live on the buttons, and buttons send chat messages or commands.
 
+> [!IMPORTANT]
+> **Server owners:** install the same JAR on your server to **switch off features** for players who use this
+> mod – chat, commands, ping, TPS, player count or gear. → [For server owners](#for-server-owners)
+
 ![TouchDeck page "Minecraft" with graphs for FPS, CPU and RAM](docs/screenshots/main.png)
 
 | Performance | Gear |
@@ -29,6 +33,30 @@ ping, durability and more appear live on the buttons, and buttons send chat mess
 2. In TouchDeck, switch on advanced mode (*Plugins › Advanced*) and install **Minecraft** from the marketplace.
 3. On the plugin card, import the ready-made pages **Minecraft (English)** or **Minecraft (Deutsch)**.
 4. Start Minecraft. The status button turns green. With everything on one PC there is nothing to configure.
+
+## For server owners
+
+**The same JAR works on the server and lets you decide what players with this mod may use.** Players do not
+need it on the server: without it, everything works with their own settings.
+
+1. Put the JAR into the `mods` folder of your NeoForge server and start the server once.
+2. Open `config/touchdeck_mc-common.toml` and set what you do not want to `false`:
+
+| Setting | Default | `false` switches off |
+| --- | --- | --- |
+| `allowChat` | `true` | chat messages from buttons |
+| `allowCommands` | `true` | commands from buttons |
+| `showPing` | `true` | the ping display |
+| `showTps` | `true` | the TPS display |
+| `showPlayers` | `true` | the player count |
+| `showGear` | `true` | durability and free slots |
+| `minCooldown` | `1.5` | – (seconds between two messages, 1.5 to 60) |
+
+Players get these rules when they join, and a button that is switched off answers "Switched off by the server".
+The mod opens no TouchDeck connection on the server.
+
+**Please note:** this works for players with an unmodified copy of the mod. It is not an anti-cheat, and
+servers without NeoForge cannot switch anything off.
 
 ## How it works
 
@@ -80,13 +108,6 @@ In the game under *Mods › TouchDeck Bridge › Config*, or in `config/touchdec
 **TouchDeck on another PC:** enter the LAN address of the gaming PC and a password in the mod, and the same
 in the plugin. The connection is **not encrypted**: use it only in your home network, never through port
 forwarding.
-
-## On a server (optional)
-
-Players do not need the mod on the server. Server owners can install the same JAR to switch features off
-for players who use the mod. It opens no TouchDeck connection there. `config/touchdeck_mc-common.toml`
-switches off chat, commands, ping, TPS, player count or gear, and sets the minimum cooldown. This works for
-players with an unmodified copy of the mod; it is not an anti-cheat.
 
 ## Build it yourself
 
