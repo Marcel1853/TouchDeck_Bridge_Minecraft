@@ -1,0 +1,7 @@
+.gradle/
+build/
+bin/
+run/
+.vscode/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
