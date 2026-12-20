@@ -5,3 +5,6 @@ run/
 .vscode/
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+
+# Zugangsdaten, nie hochladen
+*.env
