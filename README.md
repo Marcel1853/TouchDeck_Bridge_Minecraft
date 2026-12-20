@@ -36,8 +36,11 @@ ping, durability and more appear live on the buttons, and buttons send chat mess
 
 ## For server owners
 
-**The same JAR works on the server and lets you decide what players with this mod may use.** Players do not
-need it on the server: without it, everything works with their own settings.
+**The same JAR works on the server and lets you decide what players with this mod may use.** It is
+optional on both sides:
+
+- **Players without this mod can still join** a server that has it. They do not notice anything.
+- **Players with this mod can join servers without it.** Then only their own settings apply.
 
 1. Put the JAR into the `mods` folder of your NeoForge server and start the server once.
 2. Open `config/touchdeck_mc-common.toml` and set what you do not want to `false`:

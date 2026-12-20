@@ -37,7 +37,10 @@ TPS, Ping, Haltbarkeit und mehr stehen live auf den Buttons, und Buttons senden 
 ## Für Server-Betreiber
 
 **Dieselbe JAR läuft auch auf dem Server, und du bestimmst damit, was Spieler mit dieser Mod benutzen dürfen.**
-Pflicht ist sie dort nicht: Ohne sie gelten einfach die eigenen Einstellungen der Spieler.
+Sie ist auf beiden Seiten freiwillig:
+
+- **Spieler ohne diese Mod kommen trotzdem auf den Server.** Sie merken nichts davon.
+- **Spieler mit dieser Mod kommen auch auf Server ohne sie.** Dann gelten nur ihre eigenen Einstellungen.
 
 1. Die JAR in den `mods`-Ordner deines NeoForge-Servers legen und den Server einmal starten.
 2. `config/touchdeck_mc-common.toml` öffnen und auf `false` setzen, was du nicht möchtest:
